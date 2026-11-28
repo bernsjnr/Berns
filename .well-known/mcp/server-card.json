@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "bernsds",
+  "title": "Bernard Bannor (Berns)",
+  "description": "Read-only facts about Bernard Bannor (Berns), designer and presenter in London, and Berns Studios: work, prints, presenting, community and contact.",
+  "serverInfo": {
+    "name": "bernsds",
+    "title": "Bernard Bannor (Berns)",
+    "version": "1.0.0",
+    "websiteUrl": "https://bernsds.com"
+  },
+  "documentationUrl": "https://bernsds.com/llms.txt",
+  "endpoint": "https://bernsds.com/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://bernsds.com/mcp"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://bernsds.com/mcp" }
+  ],
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": { "required": false, "schemes": [] },
+  "tools": [
+    { "name": "get_site_overview", "description": "Who Berns is, what he does, the main pages and how to get in touch." },
+    { "name": "list_work", "description": "Projects and case studies, optionally filtered by a word." },
+    { "name": "get_project", "description": "One project by id: client, discipline, year, summary and case study link." },
+    { "name": "list_prints", "description": "Prints in the shop with sizes and placeholder prices (shop not open yet)." },
+    { "name": "get_contact", "description": "How to reach Berns for a studio enquiry or a presenting booking." }
+  ]
+}

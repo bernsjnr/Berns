@@ -478,3 +478,55 @@ document.addEventListener('click', e => {
   window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
   history.replaceState(null, '', location.pathname + location.search);
 });
+
+/* ---------- WebMCP (Nov 2026): tools for in-browser agents (navigator.modelContext). Nothing runs without an agent asking.
+   Data comes from assets/site.json (rebuild it from data.js when projects or prints change). ---------- */
+(function () {
+  const mc = navigator.modelContext;
+  if (!mc || (typeof mc.registerTool !== 'function' && typeof mc.provideContext !== 'function')) return;
+  const base = document.body.dataset.base || '';
+  const live = /(^|\.)bernsds\.com$/.test(location.hostname);
+  let site = null;
+  const data = async () => site || (site = await (await fetch(base + 'assets/site.json')).json());
+  const text = v => ({ content: [{ type: 'text', text: typeof v === 'string' ? v : JSON.stringify(v, null, 2) }] });
+  const PAGES = { home: 'index.html', about: 'about/index.html', work: 'studios/index.html', shop: 'shop/index.html', contact: 'contact/index.html', surprise: 'surprise/index.html', terms: 'terms/index.html' };
+
+  const tools = [
+    { name: 'get_site_overview', description: 'Who Bernard Bannor (Berns) is, what he does, the main pages and how to get in touch.',
+      inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true },
+      execute: async () => { const s = await data(); return text({ name: s.name, alias: s.alias, studio: s.studio, summary: s.summary, location: s.location, email: s.email, instagram: s.instagram, pages: s.pages, presenting: s.presenting, community: s.community }); } },
+    { name: 'list_work', description: 'List Berns\'s projects and case studies, optionally filtered by a word (client, discipline or name).',
+      inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Optional filter, e.g. "Guardian" or "motion"' } } }, annotations: { readOnlyHint: true },
+      execute: async ({ query } = {}) => { const s = await data(); const q = (query || '').toLowerCase();
+        return text(s.projects.filter(p => !q || JSON.stringify(p).toLowerCase().includes(q))); } },
+    { name: 'list_prints', description: 'List the prints in the shop with their sizes and placeholder prices. The shop is not open yet.',
+      inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true },
+      execute: async () => { const s = await data(); return text({ status: s.shop_status, prints: s.prints, sizes: s.sizes }); } },
+    { name: 'open_page', description: 'Go to a page on the site.',
+      inputSchema: { type: 'object', properties: { page: { type: 'string', enum: Object.keys(PAGES) }, project: { type: 'string', description: 'Optional project id from list_work, opens its case study' } } },
+      execute: async ({ page, project } = {}) => {
+        const url = project ? base + 'studios/project.html?p=' + encodeURIComponent(project) : base + (PAGES[page] || PAGES.home);
+        setTimeout(() => { location.href = url; }, 50); return text('Opening ' + url); } },
+    { name: 'draft_enquiry', description: 'Open a pre-filled email to Berns in the visitor\'s mail app (a studio enquiry or a presenting booking). It does not send anything.',
+      inputSchema: { type: 'object', required: ['kind', 'message'], properties: { kind: { type: 'string', enum: ['studio', 'presenting', 'prints', 'other'] }, message: { type: 'string' }, name: { type: 'string' } } },
+      execute: async ({ kind, message, name } = {}) => {
+        const s = await data();
+        const subj = { studio: 'Studio enquiry', presenting: 'Presenting booking', prints: 'Prints' }[kind] || 'Hello';
+        const body = (message || '') + (name ? '\n\n' + name : '');
+        location.href = 'mailto:' + s.email + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+        return text('Opened an email draft to ' + s.email + '. The visitor sends it themselves.'); } },
+    { name: 'join_mailing_list', description: 'Sign the visitor up to Berns\'s mailing list (news and the shop opening). Only with the visitor\'s say-so.',
+      inputSchema: { type: 'object', required: ['name', 'email'], properties: { name: { type: 'string' }, email: { type: 'string', format: 'email' } } },
+      execute: async ({ name, email } = {}) => {
+        if (!live) return text('Sign-ups only work on bernsds.com.');
+        const r = await fetch(base + 'api/subscribe.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, list: 'welcome' }) });
+        if (!r.ok) return text('That did not go through. Check the name and email.');
+        try { localStorage.setItem('berns-list', '1'); } catch (_) {}
+        return text('Signed up. Thank you.'); } }
+  ];
+
+  try {
+    if (typeof mc.registerTool === 'function') tools.forEach(t => mc.registerTool(t));
+    else mc.provideContext({ tools });
+  } catch (_) {}
+})();
