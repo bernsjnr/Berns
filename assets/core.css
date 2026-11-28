@@ -1254,3 +1254,25 @@ html.shop-locked body > :not(.mx):not(.bar):not(.cur):not(script):not(#menu){vis
 .mx.page .mx-b:hover{background:var(--blue);color:var(--white)}
 @media (max-width:760px){ .mx-card{padding:36px 24px 28px;border-radius:20px} .mx-t{font-size:28px} }
 @media (prefers-reduced-motion:reduce){ .mx,.mx-card{transition:none} }
+
+/* ---------- Home: the plain-words block (.sr) shows itself when a keyboard lands on one of its links ---------- */
+section.sr:focus-within{position:fixed;z-index:90;left:var(--hx);right:var(--hx);bottom:calc(24 * var(--u));width:auto;height:auto;clip:auto;white-space:normal;max-width:560px;padding:20px 24px;border-radius:16px;background:var(--white);color:var(--ink);font-size:15px}
+section.sr:focus-within h2{font-family:var(--f-head);font-weight:700;font-size:18px;margin-bottom:8px}
+section.sr:focus-within p{margin-bottom:8px}
+section.sr:focus-within ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+section.sr:focus-within a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Terms and privacy (terms/index.html, Nov 2026): ink ground, one text column ---------- */
+.lg-main{max-width:calc(760px + 2 * var(--hx));margin:0 auto;padding:calc(220 * var(--u)) var(--hx) calc(140 * var(--u))}
+.lg-title{font-size:clamp(34px, calc(88 * var(--u)), 88px);line-height:.95}
+.lg-date{margin:20px 0 56px;font-size:12px}
+.lg-sec{padding:28px 0;border-top:1px solid rgba(255,255,255,.22)}
+.lg-h{font-size:12px;margin-bottom:14px}
+.lg-sec p{max-width:62ch}
+.lg-sec p + p{margin-top:12px}
+.lg-sec a{text-decoration:underline;text-underline-offset:3px}
+.lg-sec a:hover{text-decoration-color:var(--blue)}
+@media (max-width:700px){
+  .lg-main{padding-top:120px}
+  .lg-sec p{font-size:16px}
+}

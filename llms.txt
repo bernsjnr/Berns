@@ -1,0 +1,59 @@
+# Bernard Bannor (Berns)
+
+> Bernard Bannor, known as Berns, is a London-based multidisciplinary designer and presenter working between culture, sport and community. Berns Studios is his independent studio for design and motion. Contact: info@bernsds.com.
+
+Design comes first: brand identity, motion, art direction and web. He also hosts and presents launches, panels, listening parties and sports events.
+
+## Pages
+
+- [Home](https://bernsds.com/): who Berns is, in one line
+- [About](https://bernsds.com/about/): bio, design work, presenting and community
+- [Work](https://bernsds.com/studios/): selected projects and case studies
+- [Contact](https://bernsds.com/contact/): studio enquiries and presenting bookings
+- [Shop](https://bernsds.com/shop/): prints (not open yet)
+- [Terms and privacy](https://bernsds.com/terms/)
+
+## Work
+
+- [Monzo](https://bernsds.com/studios/project.html?p=monzo): Pot title animations for a Guardian Labs film with Monzo, plus the article images for Get Your Money Moving. (Guardian Labs for Monzo, 2026)
+- [This Bed I Made](https://bernsds.com/studios/project.html?p=this-bed-i-made): Art direction and the full visual world for Guvna B's comeback album, from the coin to the cover to the film. (Guvna B, 2026)
+- [Together](https://bernsds.com/studios/project.html?p=together): A Black History Month campaign Berns led the creative direction for at The Guardian, from the identity to the video series. (The Guardian Advertising, 2025)
+- [Track + Play](https://bernsds.com/studios/project.html?p=track-and-play): Identity, motion and website for the community sports day he co-founded. (Track + Play, 2025)
+- [Bully The Roads](https://bernsds.com/studios/project.html?p=bully-the-roads): The London run club he founded, and everything it looks like: the badge, the series, the content and the kit. (Since 2020)
+- [Nteriors](https://bernsds.com/studios/project.html?p=nteriors): A monogram, a brand system and a landing page for a boutique interior design studio in London. (Nteriors London, 2026)
+
+## Presenting
+
+- Guardian Black History Month event (host)
+- Wave and Dave listening party (presenter)
+- Bully The Roads events (host)
+
+## Community
+
+- Bully The Roads: founder of a grassroots London running club
+- [Track + Play](https://trackandplay.co.uk): co-founder of an annual community sports day
+- [Rule of Thirds](https://ruleofthirds.co.uk): one third of a creative collective and podcast
+
+## Prints
+
+The shop is not open yet. To order a print or be told when it opens, email info@bernsds.com. Each print is an edition of 50, printed, checked and posted by Berns himself.
+
+- [Mistakes are the portals of discovery](https://bernsds.com/shop/print.html?p=mistakes-are-the-portals-of-discovery)
+- [Love God, love people](https://bernsds.com/shop/print.html?p=love-god-love-people)
+- [Home is where the heart is](https://bernsds.com/shop/print.html?p=home-is-where-the-heart-is)
+- [Don't get tired of doing good](https://bernsds.com/shop/print.html?p=dont-get-tired-of-doing-good)
+- [Day by day](https://bernsds.com/shop/print.html?p=day-by-day)
+- [In God's time](https://bernsds.com/shop/print.html?p=in-gods-time)
+- [Breathe](https://bernsds.com/shop/print.html?p=breathe)
+- [Pause](https://bernsds.com/shop/print.html?p=pause)
+- [Warmth](https://bernsds.com/shop/print.html?p=warmth)
+- [Rest is productive](https://bernsds.com/shop/print.html?p=rest-is-productive)
+- [Breath in, breath out](https://bernsds.com/shop/print.html?p=breath-in-breath-out)
+- [No. 5](https://bernsds.com/shop/print.html?p=no-5)
+
+## For agents
+
+- [Site data as JSON](https://bernsds.com/assets/site.json)
+- [MCP server](https://bernsds.com/mcp): Streamable HTTP, read-only tools, described at [/.well-known/mcp/server-card.json](https://bernsds.com/.well-known/mcp/server-card.json)
+- Main pages have a Markdown version: send `Accept: text/markdown`, or open index.md in that folder (for example https://bernsds.com/about/index.md).
+- [Instagram](https://www.instagram.com/berns.studios/)

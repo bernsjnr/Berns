@@ -17,6 +17,14 @@ RewriteRule (^|/)\.(git|github)(/|$) - [F,L]
 RewriteRule ^api/data(/|$) - [F,L]
 RewriteRule ^(CLAUDE\.md|prototype-v[0-9]+\.html|api/config(\.example)?\.php)$ - [F,L]
 
+# Agents: /mcp is the MCP server
+RewriteRule ^mcp/?$ api/mcp.php [L]
+
+# Agents: Markdown when asked for it (Accept: text/markdown), for any folder with an index.md
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+RewriteRule ^((?:[^/]+/)*)(?:index\.html)?$ $1index.md [L,E=MDNEG:1]
+
 # The homepage used to live at /home/
 RewriteRule ^home(/|/index\.html)?$ / [L,R=301]
 
@@ -33,10 +41,12 @@ AddType model/gltf-binary .glb
 AddType video/mp4 .mp4
 AddType image/svg+xml .svg
 AddType font/woff2 .woff2
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
 </IfModule>
 
 <IfModule mod_deflate.c>
-AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml model/gltf-binary
+AddOutputFilterByType DEFLATE text/html text/markdown text/css text/plain application/javascript text/javascript application/json image/svg+xml model/gltf-binary
 </IfModule>
 
 # Pages always fresh; assets are versioned with ?v=N so they can be cached
@@ -59,4 +69,20 @@ ExpiresByType model/gltf-binary "access plus 6 months"
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+# Agents: every page points at llms.txt; the homepage also at its Markdown version, the sitemap and the MCP card (RFC 8288)
+SetEnvIf Request_URI "^/(index\.html)?$" BERNS_HOME
+Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+Header always append Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\"" env=BERNS_HOME
+# Pages can be HTML or Markdown depending on Accept: tell caches
+Header always append Vary "Accept" env=BERNS_HOME
+Header always append Vary "Accept" env=REDIRECT_MDNEG
+</IfModule>
+
+<IfModule mod_headers.c>
+<Files "server-card.json">
+Header always set Access-Control-Allow-Origin "*"
+</Files>
+<FilesMatch "^(llms\.txt|robots\.txt|sitemap\.xml|site\.json|index\.md)$">
+Header always set Access-Control-Allow-Origin "*"
+</FilesMatch>
 </IfModule>

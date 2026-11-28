@@ -1,0 +1,11 @@
+# bernsds.com
+# Content signals (https://contentsignals.org): search yes, AI answers that link back yes, AI training no.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /api/
+Disallow: /holding.html
+Disallow: /prototype-v1.html
+Disallow: /prototype-v2.html
+
+Sitemap: https://bernsds.com/sitemap.xml
